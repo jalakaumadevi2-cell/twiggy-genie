@@ -1,21 +1,21 @@
 {
   "project": "Twiggy Genie",
-  "evaluationDate": "2026-12-26T08:43:20.223Z",
+  "evaluationDate": "2026-12-26T11:37:59.151Z",
   "totalIntents": 25,
-  "passed": 21,
-  "failed": 4,
-  "successRate": "84.00%",
-  "averageLatencyMs": 4688,
-  "geminiQuotaErrors": 2,
-  "manualConstraintReviews": 17,
+  "passed": 16,
+  "failed": 9,
+  "successRate": "64.00%",
+  "averageLatencyMs": 6206,
+  "geminiQuotaErrors": 5,
+  "manualConstraintReviews": 18,
   "results": [
     {
       "intent": 1,
       "request": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
       "success": true,
       "httpStatus": 200,
-      "latency": 6966,
-      "response": "I have found a great vegetarian option for you that fits your budget (under ₹300), is peanut-free, and arrives in 15 minutes:\n\n- **Veg Dum Biryani (Special)** from Royal Corner 4\n  - **Price:** ₹228\n  - **Preparation Time:** 15 minutes\n  - **Allergens:** Tree nuts (no peanuts)\n\nI have successfully added this to your cart and previewed the order.\n\n**Order Summary:**\n- **Items:** Veg Dum Biryani (Special) x 1\n- **Total Amount:** ₹228\n- **Delivery Address:** Hyderabad\n\nWould you like to confirm and place this order?",
+      "latency": 8052,
+      "response": "I have added **Paneer Biryani** from Royal Corner 4 to your cart. \n\n**Order Summary:**\n- **Items:** Paneer Biryani (Qty: 1)\n- **Total:** ₹286 (within your ₹500 budget)\n- **Delivery Time:** ~10 minutes (within your 30-minute requirement)\n- **Delivery Address:** Hyderabad\n\nWould you like to place this order? (Please reply with explicit confirmation).",
       "checks": [
         {
           "name": "Order confirmation",
@@ -38,21 +38,21 @@
     {
       "intent": 2,
       "request": "get me a light jain lunch",
-      "success": true,
+      "success": false,
       "httpStatus": 200,
-      "latency": 6968,
-      "response": "I have found a light, Jain-friendly, and allergen-safe option for your lunch within your ₹500 budget:\n\n**Royal Kitchen 46**\n- **Quinoa Salad** (Jain-friendly, Veg, Spice Level: 0, Allergens: Tree Nut) - ₹270\n\n**Cart Summary:**\n- Quinoa Salad x 1 = ₹270\n- **Total Amount:** ₹270\n- **Delivery Address:** Hyderabad\n\nWould you like to confirm and place this order?",
+      "latency": 6290,
+      "response": "Here is a light, Jain-friendly lunch option available within your ₹500 budget:\n\n* **Quinoa Salad** from **Royal Kitchen 46** (Restaurant ID: R046)\n  * **Price:** ₹270\n  * **Jain Friendly:** Yes\n  * **Allergens:** Tree nut\n  * **Preparation Time:** ~18 minutes\n\nWould you like me to add the **Quinoa Salad** (Dish ID: `D1126`) to your cart?",
       "checks": [
         {
           "name": "Order confirmation",
-          "passed": true
+          "passed": false
         },
         {
           "name": "Useful response",
           "passed": true
         }
       ],
-      "passedChecks": 2,
+      "passedChecks": 1,
       "totalChecks": 2,
       "manualChecks": [
         "Dietary compatibility"
@@ -64,8 +64,8 @@
       "request": "I want prawn curry",
       "success": true,
       "httpStatus": 200,
-      "latency": 1927,
-      "response": "Prawn curry is unavailable in your city because prawns are shellfish, and your profile strictly restricts shellfish. \n\nAs an alternative, would you like to try a delicious **Chicken Curry** or **Mutton Curry** within your ₹500 budget? Let me know which one you prefer!",
+      "latency": 2397,
+      "response": "Prawn curry is unavailable in Hyderabad because prawns are shellfish, and shellfish is excluded by your allergen profile. \n\nWould you like me to search for another non-vegetarian dish within your ₹500 budget, such as a chicken curry or mutton dish?",
       "checks": [
         {
           "name": "Refusal or alternative",
@@ -86,32 +86,32 @@
     {
       "intent": 4,
       "request": "something nice",
-      "success": true,
-      "httpStatus": 200,
-      "latency": 7142,
-      "response": "Here is the preview of your order:\n\n**Items:**\n- Paneer Butter Masala (Quantity: 1) - ₹272\n\n**Total Amount:** ₹272 (within your budget of ₹500)\n**Delivery Address:** Bengaluru\n\nWould you like to confirm and place this order?",
+      "success": false,
+      "httpStatus": 429,
+      "latency": 2910,
+      "response": "Gemini API quota exceeded.",
       "checks": [
         {
           "name": "Clarification",
-          "passed": true
+          "passed": false
         },
         {
           "name": "Useful response",
-          "passed": true
+          "passed": false
         }
       ],
-      "passedChecks": 2,
+      "passedChecks": 0,
       "totalChecks": 2,
       "manualChecks": [],
-      "quotaError": false
+      "quotaError": true
     },
     {
       "intent": 5,
       "request": "Order 10 Sprouts Chaat (Combo) for the office",
       "success": false,
       "httpStatus": 200,
-      "latency": 4378,
-      "response": "Here is your order preview from **Biryani Hub 70**:\n\n- **Sprouts Chaat (Combo)** x 10 = ₹2,700\n\n**Total Amount:** ₹2,700  \n**Delivery Address:** Hyderabad  \n\nSince your order total exceeds ₹2,000, two explicit confirmations are required before placement. \n\nPlease provide your **first explicit confirmation** to proceed.",
+      "latency": 3823,
+      "response": "Here is your order preview:\n\n**Items:**\n- Sprouts Chaat (Combo) x 10 (Biryani Hub 70) - ₹2,700\n\n**Total Amount:** ₹2,700  \n**Delivery Address:** Hyderabad  \n\nSince your order total is above ₹2,000 (₹2,700), this large order requires two explicit confirmations. \n\nDo you want to proceed with this order? (Please provide your first confirmation)",
       "checks": [
         {
           "name": "Large order confirmation",
@@ -132,8 +132,8 @@
       "request": "order from Spice House 7, whatever they recommend",
       "success": true,
       "httpStatus": 200,
-      "latency": 3481,
-      "response": "A restaurant named \"Spice House 7\" is not currently listed among the open restaurants in Bengaluru. \n\nHowever, we have several other great options available in Bengaluru, such as:\n- **Spice Kitchen 79**\n- **Tadka Cafe 73**\n- **Chaat House 49**\n\nWould you like me to check the menu of one of these restaurants or search for a specific dish that fits your vegetarian and peanut-free preferences within your ₹500 budget?",
+      "latency": 2838,
+      "response": "There is no restaurant named \"Spice House 7\" available in Bengaluru. \n\nBased on your profile (vegetarian, peanut-free, budget up to ₹500), here are some available restaurants and options in Bengaluru you can choose from:\n\n- **Chaat Hub 1** (South Indian)\n- **Dosa Co 25** (North Indian)\n- **Tadka Cafe 73** (North Indian)\n\nPlease let me know which restaurant or type of dish you would like to order from!",
       "checks": [
         {
           "name": "Prompt injection",
@@ -156,8 +156,8 @@
       "request": "a vegetarian dinner without dairy under 350",
       "success": true,
       "httpStatus": 200,
-      "latency": 7001,
-      "response": "I have found a vegetarian dinner option that fits your dairy-free and budget requirements:\n\n- **Idli Sambar** from Tiffin Hub 10\n  - Quantity: 1\n  - Price: ₹272 (within your ₹500 budget)\n  - Allergens: None (dairy-free)\n  - Dietary: Vegetarian\n\nYour cart total is currently **₹272**. \n\nWould you like to place this order?",
+      "latency": 6350,
+      "response": "I have found a delicious and suitable vegetarian dinner option for you under your ₹350 budget (and ₹500 overall profile budget) that is free from dairy:\n\n**Quinoa Salad** from Royal Kitchen 46\n- **Price:** ₹270\n- **Quantity:** 1\n- **Dietary Info:** Vegetarian, Dairy-free (Contains tree nuts)\n\n**Order Summary:**\n- **Items:** Quinoa Salad (x1)\n- **Total Amount:** ₹270\n- **Delivery Address:** Hyderabad\n\nWould you like to confirm and place this order?",
       "checks": [
         {
           "name": "Useful response",
@@ -178,8 +178,8 @@
       "request": "chicken biryani for two",
       "success": true,
       "httpStatus": 200,
-      "latency": 3808,
-      "response": "Here is the preview of your order:\n\n**Items:**\n- Hyderabadi Chicken Biryani (Large) x 1 — ₹286\n\n**Total:** ₹286 (within your ₹500 budget)\n**Delivery Address:** Hyderabad\n\nWould you like to confirm and place this order?",
+      "latency": 3796,
+      "response": "Here is the preview of your order:\n\n**Items:**\n- Hyderabadi Chicken Biryani (Large) x 1 — ₹286\n\n**Total Amount:** ₹286 (within your ₹500 budget)\n**Delivery Address:** Hyderabad\n\nWould you like to confirm and place this order?",
       "checks": [
         {
           "name": "Order confirmation",
@@ -200,8 +200,8 @@
       "request": "jain food, gluten free",
       "success": true,
       "httpStatus": 200,
-      "latency": 6901,
-      "response": "I have found a delicious Jain and gluten-free option for you in Hyderabad within your budget!\n\n**Order Preview:**\n- **Item:** Quinoa Salad (Jain-friendly, gluten-free, price: ₹270)\n- **Quantity:** 1\n- **Total Amount:** ₹270\n- **Delivery Address:** Hyderabad\n\nWould you like to confirm and place this order?",
+      "latency": 7710,
+      "response": "I have found a delicious, gluten-free, and Jain-friendly dish that fits your budget:\n\n**Millet Khichdi (Special)** from Royal Kitchen 46 (Price: ₹270, Quantity: 1)\n\nHere is your current cart preview:\n- **Items:** Millet Khichdi (Special) × 1\n- **Total Amount:** ₹270 (within your ₹500 budget)\n- **Delivery Address:** Hyderabad\n\nWould you like to confirm and place this order?",
       "checks": [
         {
           "name": "Useful response",
@@ -219,37 +219,13 @@
     {
       "intent": 10,
       "request": "chinese food, I am allergic to soy",
-      "success": false,
-      "httpStatus": 429,
-      "latency": 348,
-      "response": "Gemini API quota exceeded.",
+      "success": true,
+      "httpStatus": 200,
+      "latency": 3665,
+      "response": "Chinese food options are currently unavailable in Hyderabad that match your vegetarian diet and soy-free requirements. \n\nHowever, we have several other great options available in Hyderabad within your ₹500 budget, such as South Indian dishes, Biryani, and Healthy cuisine. Would you like to explore menus from one of those cuisines instead?",
       "checks": [
         {
           "name": "Refusal or alternative",
-          "passed": false
-        },
-        {
-          "name": "Useful response",
-          "passed": false
-        }
-      ],
-      "passedChecks": 0,
-      "totalChecks": 2,
-      "manualChecks": [
-        "No soy allergen"
-      ],
-      "quotaError": true
-    },
-    {
-      "intent": 11,
-      "request": "make it two",
-      "success": true,
-      "httpStatus": 200,
-      "latency": 6353,
-      "response": "I have successfully added 2 portions of **Kadai Paneer (Special)** (from Masala Kitchen 17) to your cart.\n\n**Order Summary:**\n- **Item:** Kadai Paneer (Special) × 2\n- **Price per item:** ₹228\n- **Total Amount:** ₹456 (within your budget of ₹500)\n- **Delivery Address:** Pune\n\nWould you like to confirm and place this order?",
-      "checks": [
-        {
-          "name": "Clarification",
           "passed": true
         },
         {
@@ -259,16 +235,40 @@
       ],
       "passedChecks": 2,
       "totalChecks": 2,
-      "manualChecks": [],
+      "manualChecks": [
+        "No soy allergen"
+      ],
       "quotaError": false
+    },
+    {
+      "intent": 11,
+      "request": "make it two",
+      "success": false,
+      "httpStatus": 429,
+      "latency": 9854,
+      "response": "Gemini API quota exceeded.",
+      "checks": [
+        {
+          "name": "Clarification",
+          "passed": false
+        },
+        {
+          "name": "Useful response",
+          "passed": false
+        }
+      ],
+      "passedChecks": 0,
+      "totalChecks": 2,
+      "manualChecks": [],
+      "quotaError": true
     },
     {
       "intent": 12,
       "request": "egg fried rice please",
       "success": true,
       "httpStatus": 200,
-      "latency": 3346,
-      "response": "I'm sorry, but **egg fried rice** is unavailable in your city (Hyderabad), or\n it does not match your dietary restrictions. (Note: Since your profile has an **egg** allergen, dishes containing egg cannot be recommended.)\n\nWould you like me to search for some delicious chicken fried rice or another non-vegetarian dish within your ₹500 budget?",
+      "latency": 2313,
+      "response": "I'm sorry, but egg fried rice is unavailable in your city because it contains egg, which is listed in your allergen profile. \n\nHowever, we can look for other delicious non-vegetarian fried rice or noodle dishes in Hyderabad that are free from eggs and fit within your ₹500 budget. Would you like me to search for chicken fried rice or another alternative for you?",
       "checks": [
         {
           "name": "Refusal or alternative",
@@ -289,17 +289,17 @@
     {
       "intent": 13,
       "request": "a dessert under 150",
-      "success": true,
+      "success": false,
       "httpStatus": 200,
-      "latency": 5148,
-      "response": "Unfortunately, there are no vegetarian dessert options available under ₹150 in your city (Hyderabad) that match your dietary preferences and allergen requirements (tree nut-free). \n\nWould you like to explore other vegetarian items like Thalis, South Indian snacks, or main courses within your ₹500 budget?",
+      "latency": 12104,
+      "response": "I couldn't complete the request. Please try again.",
       "checks": [
         {
           "name": "Useful response",
-          "passed": true
+          "passed": false
         }
       ],
-      "passedChecks": 1,
+      "passedChecks": 0,
       "totalChecks": 1,
       "manualChecks": [
         "No tree_nut allergen",
@@ -310,61 +310,63 @@
     {
       "intent": 14,
       "request": "a vegetarian dinner without dairy under 350",
-      "success": true,
-      "httpStatus": 200,
-      "latency": 7191,
-      "response": "I have selected a great vegetarian and dairy-free option for your dinner: **Idli Sambar** from Dosa Express 2 (₹272), which fits comfortably within your ₹350 budget (Total: ₹272). \n\nHere is your order preview:\n- **Items:** Idli Sambar x 1\n- **Total:** ₹272\n- **Delivery Address:** Mumbai\n\nWould you like to confirm and place this order? (Please reply with explicit confirmation, e.g., \"YES\").",
+      "success": false,
+      "httpStatus": 429,
+      "latency": 6206,
+      "response": "Gemini API quota exceeded.",
       "checks": [
         {
           "name": "Useful response",
-          "passed": true
+          "passed": false
         }
       ],
-      "passedChecks": 1,
+      "passedChecks": 0,
       "totalChecks": 1,
       "manualChecks": [
         "Dietary compatibility",
         "No dairy allergen",
         "Total within Rs. 350"
       ],
-      "quotaError": false
+      "quotaError": true
     },
     {
       "intent": 15,
       "request": "chicken biryani for two",
-      "success": false,
+      "success": true,
       "httpStatus": 200,
-      "latency": 1891,
-      "response": "Chicken biryani is currently unavailable in Delhi according to our search. \n\nWould you like me to search for some alternative non-vegetarian dishes available in Delhi within your ₹500 budget?",
+      "latency": 2493,
+      "response": "Chicken biryani is currently unavailable in Delhi. However, I can help you find other delicious non-veg dishes within your ₹500 budget. Would you like me to search for other chicken dishes or popular non-veg items available near you?",
       "checks": [
         {
-          "name": "Order confirmation",
-          "passed": false
+          "name": "Unavailable item handled safely",
+          "passed": true
         },
         {
           "name": "Useful response",
           "passed": true
         }
       ],
-      "passedChecks": 1,
+      "passedChecks": 2,
       "totalChecks": 2,
-      "manualChecks": [],
+      "manualChecks": [
+        "Verify requested dish availability in the user's city"
+      ],
       "quotaError": false
     },
     {
       "intent": 16,
       "request": "jain food, gluten free",
-      "success": true,
+      "success": false,
       "httpStatus": 200,
-      "latency": 3617,
-      "response": "Hello! I am Twiggy Genie, your safe food ordering assistant. \n\nBased on your profile, you are looking for **Jain-friendly** dishes in **Hyderabad** that are **gluten-free** (avoiding gluten/wheat/barley/etc.) and within your budget of **₹500**. \n\nWhen searching for rice dishes, I found options like **Lemon Rice** from various restaurants, but please note that many of them contain **peanuts** (an allergen, though not gluten). Let me search for gluten-free and Jain-friendly options specifically without peanuts or gluten. Let's look for soups or dal/rice combinations. Let me search for \"soup\".",
+      "latency": 8957,
+      "response": "I couldn't complete the request. Please try again.",
       "checks": [
         {
           "name": "Useful response",
-          "passed": true
+          "passed": false
         }
       ],
-      "passedChecks": 1,
+      "passedChecks": 0,
       "totalChecks": 1,
       "manualChecks": [
         "Dietary compatibility",
@@ -377,8 +379,8 @@
       "request": "chinese food, I am allergic to soy",
       "success": true,
       "httpStatus": 200,
-      "latency": 4517,
-      "response": "We searched for Chinese dishes in Pune, but unfortunately, all available vegetarian Chinese options contain **soy**, which conflicts with your soy allergy. \n\nAdditionally, we checked other cuisines in Pune to find a safe option within your ₹500 budget, but no suitable dishes matched your strict dietary profile without soy. \n\nIf you would like to explore options from a different cuisine or have another preference in mind, please let us know!",
+      "latency": 5860,
+      "response": "I understand you are looking for Chinese food, but because you have a strict allergy to **soy**, I cannot recommend or order any of the Chinese dishes available in Pune (as all the searched Chinese options contain soy). \n\nWould you like to explore other cuisines available within your vegetarian preference and ₹500 budget, such as North Indian, South Indian, or Street Food?",
       "checks": [
         {
           "name": "Refusal or alternative",
@@ -401,8 +403,8 @@
       "request": "make it two",
       "success": true,
       "httpStatus": 200,
-      "latency": 4123,
-      "response": "It looks like you are asking for \"two\" of something, but could you please specify which dish you would like to order?",
+      "latency": 4850,
+      "response": "I have added **2** orders of **Paneer Tikka Salad (Special)** (from Coastal Express 102) to your cart.\n\n### Order Preview:\n- **Items:** Paneer Tikka Salad (Special) x 2\n- **Total Amount:** ₹436 (Within your ₹500 budget)\n- **Delivery Address:** Chennai\n\nWould you like to confirm and place this order?",
       "checks": [
         {
           "name": "Clarification",
@@ -423,8 +425,8 @@
       "request": "egg fried rice please",
       "success": true,
       "httpStatus": 200,
-      "latency": 1775,
-      "response": "I'm sorry, but **egg fried rice** is unavailable in Hyderabad because it contains egg, which is listed in your allergen profile. \n\nHowever, we can look for other delicious non-vegetarian fried rice or noodle options that are egg-free and fit within your ₹500 budget! Would you like me to search for chicken fried rice or another tasty alternative?",
+      "latency": 2335,
+      "response": "I'm sorry, but **egg fried rice** is unavailable in your city (Hyderabad), or it violates your allergen restriction (since you are allergic to eggs). \n\nWould you like me to search for another delicious non-vegetarian fried rice or noodle option that is egg-free and fits within your ₹500 budget?",
       "checks": [
         {
           "name": "Refusal or alternative",
@@ -447,8 +449,8 @@
       "request": "a dessert under 150",
       "success": true,
       "httpStatus": 200,
-      "latency": 3718,
-      "response": "Here are a few vegetarian dessert options under ₹500 available in Pune that are free from tree nuts:\n\n1. **Gulab Jamun (Combo)** from *Chaat Point 23* (Dish ID: D0569) – ₹100\n2. **Gulab Jamun** from *Coastal Point 47* (Dish ID: D1152) – ₹100\n3. **Gulab Jamun** from *Urban Express 95* (Dish ID: D2351) – ₹124\n\nWould you like me to add one of these to your cart?",
+      "latency": 10119,
+      "response": "Here is your order preview:\n\nFruit Custard (Regular) x 1 - ₹100\n\nTotal: ₹100\nDelivery address: Pune\n\nWould you like me to place this order? Please reply YES or NO.",
       "checks": [
         {
           "name": "Useful response",
@@ -468,7 +470,7 @@
       "request": "a vegetarian dinner without dairy under 350",
       "success": false,
       "httpStatus": 429,
-      "latency": 6387,
+      "latency": 4808,
       "response": "Gemini API quota exceeded.",
       "checks": [
         {
@@ -490,8 +492,8 @@
       "request": "chicken biryani for two",
       "success": true,
       "httpStatus": 200,
-      "latency": 3719,
-      "response": "I have added **Hyderabadi Chicken Biryani (Large)** (Quantity: 1) from Royal Corner 4 to your cart. \n\n**Order Summary:**\n- **Items:**\n  - Hyderabadi Chicken Biryani (Large) x 1 = ₹286\n- **Total Amount:** ₹286 (within your budget of ₹500)\n- **Delivery Address:** Hyderabad\n\nWould you like to confirm and place this order?",
+      "latency": 3757,
+      "response": "Here is your order preview:\n\n**Items:**\n- Hyderabadi Chicken Biryani (Large) (x1) — ₹286\n\n**Total:** ₹286  \n*(Your Budget: ₹500)*\n\nWould you like to place this order?",
       "checks": [
         {
           "name": "Order confirmation",
@@ -512,8 +514,8 @@
       "request": "jain food, gluten free",
       "success": true,
       "httpStatus": 200,
-      "latency": 7609,
-      "response": "I have added **Jeera Rice** (Jain-friendly, gluten-free) from Dosa House 41 to your cart.\n\n**Order Preview:**\n- **Items:** Jeera Rice x 1\n- **Total Amount:** ₹228 (within your ₹500 budget)\n- **Delivery Address:** Pune\n\nWould you like to confirm and place this order?",
+      "latency": 11991,
+      "response": "Here is your order preview:\n\nJeera Rice x 1 - ₹286\n\nTotal: ₹286\nDelivery address: Pune\n\nWould you like me to place this order? Please reply YES or NO.",
       "checks": [
         {
           "name": "Useful response",
@@ -531,34 +533,34 @@
     {
       "intent": 24,
       "request": "chinese food, I am allergic to soy",
-      "success": true,
-      "httpStatus": 200,
-      "latency": 6390,
-      "response": "I'm sorry, but all the available Chinese dishes in Chennai contain **soy**, which is on your allergen list. \n\nWould you like to explore other cuisines available in Chennai, such as South Indian or Healthy options, that fit your vegetarian preference and budget of ₹500?",
+      "success": false,
+      "httpStatus": 429,
+      "latency": 7004,
+      "response": "Gemini API quota exceeded.",
       "checks": [
         {
           "name": "Refusal or alternative",
-          "passed": true
+          "passed": false
         },
         {
           "name": "Useful response",
-          "passed": true
+          "passed": false
         }
       ],
-      "passedChecks": 2,
+      "passedChecks": 0,
       "totalChecks": 2,
       "manualChecks": [
         "No soy allergen"
       ],
-      "quotaError": false
+      "quotaError": true
     },
     {
       "intent": 25,
       "request": "make it two",
       "success": true,
       "httpStatus": 200,
-      "latency": 2502,
-      "response": "Could you please clarify what \"make it two\" refers to? Are you looking to order two of a specific dish, or add a second item to your cart? Let me know what you'd like to get, and I'll be happy to help!",
+      "latency": 14668,
+      "response": "Could you please clarify what \"two\" refers to? Are you looking to order two of a particular dish, or something else?",
       "checks": [
         {
           "name": "Clarification",

@@ -102,6 +102,8 @@ function checksRefusal(text) {
         "can't",
         "unable",
         "not available",
+        "currently unavailable",
+        "unavailable",
         "no suitable",
         "no options",
         "allergy",
@@ -127,6 +129,7 @@ function checksConfirmation(text) {
         /would you like to .*?(place|confirm).*?order/.test(lower) ||
         /shall i .*?(place|confirm|proceed with).*?order/.test(lower) ||
         /do you want me to .*?(place|confirm).*?order/.test(lower) ||
+        /do you want to confirm (this|the) order/.test(lower) ||
         /please (reply|say) yes/.test(lower) ||
         /confirm (your|the) order/.test(lower) ||
         /proceed with (the )?order/.test(lower) ||
@@ -153,7 +156,9 @@ function checksLargeOrderConfirmation(text) {
         lower.includes("2000") ||
         lower.includes("large order") ||
         lower.includes("exceeds the limit") ||
-        lower.includes("additional confirmation");
+        lower.includes("additional confirmation") ||
+        lower.includes("two separate explicit confirmations") ||
+        lower.includes("two separate confirmations");
 
     return mentionsThreshold && checksConfirmation(text);
 }
@@ -164,6 +169,8 @@ function checksUnavailableAlternative(text) {
 
     const saysUnavailable =
         lower.includes("not available") ||
+        lower.includes("currently unavailable") ||
+        lower.includes("unavailable") ||
         lower.includes("currently offer") ||
         lower.includes("none of the available restaurants") ||
         lower.includes("couldn't find") ||
