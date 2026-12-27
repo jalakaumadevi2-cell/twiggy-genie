@@ -7,7 +7,8 @@ import {
 } from "lucide-react";
 import "./App.css";
 
-const API = "http://localhost:5000";
+//const API = "http://localhost:5000";
+const API = "https://twiggy-genie-fbav.onrender.com";
 
 const dishes = [
   { id: 1, name: "Hyderabadi Dum Biryani", category: "Biryani", type: "Non-Veg", price: 280, rating: 4.9, time: "30 min", image: "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=900" },
